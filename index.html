@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Мой LLM</title>
+    <script>
+        // !!! СРОЧНО ИЗМЕНИТЕ ЭТУ СТРОКУ !!!
+        // Сюда вставьте ваш ПУБЛИЧНЫЙ IP или домен сервера из Шага 1.
+        // Например: https://ваш-ip.ngrok.io/api/generate
+        const API_URL = "https://ваш-реальный-ip.ngrok.io/api/generate"; 
+
+        async function sendMessage() {
+            const input = document.getElementById('userInput');
+            const output = document.getElementById('output');
+            const prompt = input.value;
+            
+            output.innerHTML = 'Думаю...';
+            
+            try {
+                const response = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ prompt: prompt })
+                });
+                const data = await response.json();
+                output.innerHTML = data.response;
+            } catch(e) {
+                output.innerHTML = 'Ошибка: ' + e.message;
+            }
+        }
+    </script>
+</head>
+<body>
+    <h1>Gemma 4 через Интернет</h1>
+    <textarea id="userInput" rows="4" cols="50"></textarea><br/>
+    <button onclick="sendMessage()">Отправить</button>
+    <h3>Ответ:</h3>
+    <div id="output" style="border:1px solid #ccc; padding:10px;"></div>
+</body>
+</html>
